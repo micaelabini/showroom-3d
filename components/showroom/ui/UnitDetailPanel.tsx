@@ -4,9 +4,9 @@ import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MessageCircle, Calendar, Check, X, Download, FileText, Video } from 'lucide-react'
 import { useUnit, useShowroomConfig } from '@/lib/showroom-context'
-import { cn } from '@/lib/utils'
+import { cn, statusLabels, formatPrice } from '@/lib/utils'
 import TourViewer from './TourViewer'
-import ContactForm from './ContactForm'
+import ContactModal from './ContactModal'
 
 interface UnitDetailPanelProps {
   unitId: string
@@ -19,18 +19,7 @@ const statusColors: Record<string, string> = {
   sold: 'bg-zinc-100 text-zinc-500',
 }
 
-const statusLabels: Record<string, string> = {
-  available: 'Disponible',
-  reserved: 'Reservado',
-  sold: 'Vendido',
-}
-
 type TabId = 'info' | 'tour' | 'plan'
-
-function buildWhatsAppUrl(unitName: string, phone: string, floorLevel: number): string {
-  const message = `Hola, estoy interesado en el departamento ${unitName} del piso ${floorLevel}. Quisiera agendar una visita.`
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
-}
 
 export default function UnitDetailPanel({ unitId, onClose }: UnitDetailPanelProps) {
   const unit = useUnit(unitId)
@@ -87,7 +76,7 @@ export default function UnitDetailPanel({ unitId, onClose }: UnitDetailPanelProp
             transition={{ duration: 0.3, ease: 'easeOut' }}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            className="fixed left-6 top-24 bottom-6 z-40 flex w-80 flex-col overflow-hidden rounded-2xl border border-zinc-200/60 bg-white shadow-2xl"
+            className="fixed left-0 top-0 bottom-0 z-40 flex w-[calc(100vw-2rem)] max-w-80 flex-col overflow-hidden border-r border-zinc-200/60 bg-white shadow-2xl sm:max-w-96"
           >
             <div className="relative h-32 bg-gradient-to-br from-zinc-700 to-zinc-900 flex-shrink-0">
               <button
@@ -211,7 +200,7 @@ export default function UnitDetailPanel({ unitId, onClose }: UnitDetailPanelProp
 
                   {unit.price > 0 && (
                     <p className="text-lg font-semibold text-zinc-900">
-                      {new Intl.NumberFormat(config.locale, { style: 'currency', currency: unit.currency, maximumFractionDigits: 0 }).format(unit.price)}
+                      {formatPrice(unit.price, config.locale, unit.currency)}
                     </p>
                   )}
                 </motion.div>
@@ -285,9 +274,8 @@ export default function UnitDetailPanel({ unitId, onClose }: UnitDetailPanelProp
         )}
       </AnimatePresence>
 
-      <ContactForm
-        isOpen={showContactForm}
-        unitName={unit.name}
+      <ContactModal
+        unitId={showContactForm ? unit.id : null}
         onClose={() => setShowContactForm(false)}
       />
     </>

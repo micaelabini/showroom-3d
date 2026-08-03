@@ -73,12 +73,21 @@ function LanguageSelector() {
 export default function SideMenu({ isOpen, onClose }: SideMenuProps) {
   const { t } = useTranslation()
   const setViewStage = useShowroomStore((s) => s.setViewStage)
+  const setMenuSection = useShowroomStore((s) => s.setMenuSection)
 
   const handleMenuItem = (id: string) => {
     onClose()
     if (id === 'intro') {
+      setMenuSection(null)
       setViewStage('splash')
-    } else if (id === 'building' || id === 'floors' || id === 'availability') {
+    } else if (id === 'building') {
+      setMenuSection('building')
+      setViewStage('building')
+    } else if (id === 'availability') {
+      setMenuSection('availability')
+      setViewStage('building')
+    } else if (id === 'floors') {
+      setMenuSection(null)
       setViewStage('building')
     }
   }

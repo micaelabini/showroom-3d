@@ -2,20 +2,15 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-// ─── PROYECTO: Reemplazar con datos del nuevo proyecto ───
 import { buildingData } from '@/data/building'
 import { ShowroomProvider } from '@/lib/showroom-context'
 import { useShowroomStore } from '@/stores/showroom'
 import SplashScreen from './SplashScreen'
-import HeroView from './HeroView'
+import VideoSpinViewer from './VideoSpinViewer'
 import BuildingView from './BuildingView'
 import TopActions from './TopActions'
 import SideMenu from './SideMenu'
 import TopRightActions from './TopRightActions'
-
-function TopActionsContainer({ onMenuClick }: { onMenuClick: () => void }) {
-  return <TopActions onMenuClick={onMenuClick} />
-}
 
 export default function Showroom() {
   const viewStage = useShowroomStore((s) => s.viewStage)
@@ -39,34 +34,47 @@ export default function Showroom() {
   return (
     <ShowroomProvider data={buildingData}>
       <div className="relative h-dvh w-full overflow-hidden bg-zinc-900">
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           {viewStage === 'splash' && (
             <SplashScreen key="splash" onEnter={() => setViewStage('hero')} />
           )}
 
           {viewStage === 'hero' && (
-            <HeroView key="hero" />
+            <VideoSpinViewer key="hero" />
           )}
 
           {viewStage === 'building' && (
+            <BuildingView key="building" />
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {viewStage !== 'splash' && (
             <motion.div
-              key="building"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, ease: 'easeInOut' }}
-              className="absolute inset-0"
+              key="top-actions"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
             >
-              <BuildingView />
+              <TopActions onMenuClick={() => setMenuOpen(true)} />
             </motion.div>
           )}
         </AnimatePresence>
 
-        {viewStage !== 'splash' && (
-          <TopActionsContainer onMenuClick={() => setMenuOpen(true)} />
-        )}
-
-        {viewStage === 'hero' && <TopRightActions visible={true} />}
+        <AnimatePresence>
+          {viewStage === 'hero' && (
+            <motion.div
+              key="top-right-actions"
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 10 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+            >
+              <TopRightActions visible={true} />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <SideMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
       </div>

@@ -12,9 +12,11 @@ interface BuildingPopupProps {
   visible: boolean
   buildingName: string
   onEnter: () => void
+  onMouseEnter?: () => void
+  onMouseLeave?: () => void
 }
 
-export default function BuildingPopup({ visible, buildingName, onEnter }: BuildingPopupProps) {
+export default function BuildingPopup({ visible, buildingName, onEnter, onMouseEnter, onMouseLeave }: BuildingPopupProps) {
   const { t } = useTranslation()
 
   return (
@@ -27,6 +29,8 @@ export default function BuildingPopup({ visible, buildingName, onEnter }: Buildi
           transition={{ duration: 0.18, ease: 'easeOut' }}
           className="pointer-events-auto fixed z-50 w-64 rounded-2xl border border-zinc-200/60 bg-white/95 p-4 shadow-xl backdrop-blur-xl"
           style={{ left: '50%', top: '50%', transform: 'translate(-50%, -50%)' }}
+          onMouseEnter={onMouseEnter}
+          onMouseLeave={onMouseLeave}
         >
           <h3 className="mb-3 text-lg font-semibold text-zinc-900 text-center">{buildingName}</h3>
 

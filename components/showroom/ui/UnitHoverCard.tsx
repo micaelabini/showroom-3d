@@ -3,7 +3,7 @@
 import { useState, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { useUnit, useShowroomConfig } from '@/lib/showroom-context'
-import { cn } from '@/lib/utils'
+import { cn, statusColors, statusBg, statusLabels } from '@/lib/utils'
 import { Maximize2, DoorOpen, MessageCircle, Share2, ChevronLeft, ChevronRight, Bed, Bath, Maximize } from 'lucide-react'
 
 interface UnitHoverCardProps {
@@ -13,24 +13,6 @@ interface UnitHoverCardProps {
   onSelect: () => void
   onMouseEnter: () => void
   onMouseLeave: () => void
-}
-
-const statusColors: Record<string, string> = {
-  available: 'bg-emerald-500',
-  reserved: 'bg-amber-500',
-  sold: 'bg-zinc-400',
-}
-
-const statusBg: Record<string, string> = {
-  available: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  reserved: 'bg-amber-50 text-amber-700 border-amber-200',
-  sold: 'bg-zinc-100 text-zinc-500 border-zinc-200',
-}
-
-const statusLabels: Record<string, string> = {
-  available: 'Disponible',
-  reserved: 'Reservado',
-  sold: 'Vendido',
 }
 
 const placeholderImages = [

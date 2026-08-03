@@ -1,7 +1,9 @@
 'use client'
 
+import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useShowroomData } from '@/lib/showroom-context'
+import { useShowroomStore } from '@/stores/showroom'
 import { useTranslation } from '@/i18n'
 
 interface SplashScreenProps {
@@ -11,6 +13,30 @@ interface SplashScreenProps {
 export default function SplashScreen({ onEnter }: SplashScreenProps) {
   const buildingData = useShowroomData()
   const { t } = useTranslation()
+  const setHeroVideoReady = useShowroomStore((s) => s.setHeroVideoReady)
+
+  useEffect(() => {
+    if (!buildingData.heroVideo) return
+
+    const video = document.createElement('video')
+    video.src = buildingData.heroVideo
+    video.preload = 'auto'
+    video.muted = true
+    video.playsInline = true
+
+    const handleCanPlay = () => {
+      setHeroVideoReady(true)
+      video.removeEventListener('canplay', handleCanPlay)
+    }
+
+    video.addEventListener('canplay', handleCanPlay)
+    video.load()
+
+    return () => {
+      video.removeEventListener('canplay', handleCanPlay)
+      video.src = ''
+    }
+  }, [buildingData.heroVideo, setHeroVideoReady])
 
   return (
     <motion.div

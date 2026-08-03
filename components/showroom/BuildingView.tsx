@@ -1,12 +1,13 @@
 'use client'
 
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import FloorRenderer from './FloorRenderer'
 import FloorPlanSVG from './FloorPlanSVG'
 import RightFloorMenu from './RightFloorMenu'
 import UnitDetailPanel from './ui/UnitDetailPanel'
 import FilterPanel from './ui/FilterPanel'
-import BackButton from './BackButton'
+import BuildingInfoView from './BuildingInfoView'
+import AvailabilityView from './AvailabilityView'
 import { useShowroomStore } from '@/stores/showroom'
 import { useShowroomData } from '@/lib/showroom-context'
 import type { FilterScope } from '@/types/building'
@@ -17,22 +18,15 @@ export default function BuildingView() {
   const selectedUnit = useShowroomStore((s) => s.selectedUnit)
   const selectUnit = useShowroomStore((s) => s.selectUnit)
   const buildingData = useShowroomData()
-  const goBack = useShowroomStore((s) => s.goBack)
   const auroraVideo = useShowroomStore((s) => s.auroraVideo)
-  const filteredUnitIds = useShowroomStore((s) => s.filteredUnitIds)
-  const filterScope = useShowroomStore((s) => s.filterScope)
+  const menuSection = useShowroomStore((s) => s.menuSection)
   const pendingFilters = useShowroomStore((s) => s.pendingFilters)
   const applyFilters = useShowroomStore((s) => s.applyFilters)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   const [auroraVideoEnded, setAuroraVideoEnded] = useState(false)
-
-  useEffect(() => {
-    if (auroraVideoEnded) {
-      const pisoTecho = buildingData.floors.find((f) => f.id === 'floor-05')
-      if (pisoTecho) selectFloor(pisoTecho.id)
-    }
-  }, [auroraVideoEnded, buildingData, selectFloor])
+  const [floorReady, setFloorReady] = useState(false)
+  const preloadedFloorRef = useRef(false)
 
   const allUnits = useMemo(() => {
     return buildingData.floors.flatMap((f) => f.units)
@@ -72,9 +66,49 @@ export default function BuildingView() {
     }
   }, [auroraVideo])
 
+  useEffect(() => {
+    if (!auroraVideo && !auroraVideoEnded) {
+      if (!selectedFloor) {
+        const defaultFloor = buildingData.floors.find((f) => f.id === 'floor-05')
+        if (defaultFloor) selectFloor(defaultFloor.id)
+      }
+      setFloorReady(true)
+      setAuroraVideoEnded(true)
+    }
+  }, [auroraVideo, auroraVideoEnded, buildingData, selectFloor, selectedFloor])
+
   const handleAuroraVideoEnd = useCallback(() => {
-    setAuroraVideoEnded(true)
-  }, [])
+    if (preloadedFloorRef.current) return
+    preloadedFloorRef.current = true
+
+    const pisoTecho = buildingData.floors.find((f) => f.id === 'floor-05')
+    if (!pisoTecho || !pisoTecho.renderImage) {
+      setAuroraVideoEnded(true)
+      setFloorReady(true)
+      if (pisoTecho) selectFloor(pisoTecho.id)
+      return
+    }
+
+    selectFloor(pisoTecho.id)
+
+    const img = new Image()
+    img.src = pisoTecho.renderImage
+    img.onload = () => {
+      const draw = () => {
+        setFloorReady(true)
+        setAuroraVideoEnded(true)
+      }
+      if (typeof img.decode === 'function') {
+        img.decode().then(draw).catch(draw)
+      } else {
+        draw()
+      }
+    }
+    img.onerror = () => {
+      setFloorReady(true)
+      setAuroraVideoEnded(true)
+    }
+  }, [buildingData, selectFloor])
 
   const displayUnit = useMemo(() => {
     if (selectedUnit) {
@@ -84,32 +118,43 @@ export default function BuildingView() {
   }, [selectedUnit, allUnits])
 
   return (
-    <div className="fixed inset-0 z-30 overflow-hidden bg-zinc-50">
-      <BackButton onClick={() => goBack()} />
+    <div className="fixed inset-0 z-30 overflow-hidden bg-black">
+      {menuSection === 'building' && <BuildingInfoView />}
+      {menuSection === 'availability' && <AvailabilityView />}
 
-      {auroraVideo && !auroraVideoEnded && (
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          playsInline
-          onEnded={handleAuroraVideoEnd}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      )}
-
-      {auroraVideoEnded && (
+      {!menuSection && (
         <>
-          <FloorRenderer floorId={selectedFloor} />
-          <div className="absolute inset-0 z-10">
-            <FloorPlanSVG floorId={selectedFloor} onUnitSelect={handleUnitSelect} />
+          <div
+            className="absolute inset-0 z-0"
+            style={{ opacity: floorReady ? 1 : 0 }}
+          >
+            <FloorRenderer floorId={selectedFloor} />
+            <div className="absolute inset-0 z-10">
+              <FloorPlanSVG floorId={selectedFloor} onUnitSelect={handleUnitSelect} />
+            </div>
+            <RightFloorMenu />
+            <FilterPanel onApply={handleFilterApply} />
           </div>
-          <RightFloorMenu />
-          <FilterPanel onApply={handleFilterApply} />
+
+          {auroraVideo && (
+            <video
+              ref={videoRef}
+              autoPlay
+              muted
+              playsInline
+              onEnded={handleAuroraVideoEnd}
+              className="absolute inset-0 z-20 h-full w-full object-cover"
+              style={{
+                opacity: auroraVideoEnded ? 0 : 1,
+                transition: 'none',
+                pointerEvents: auroraVideoEnded ? 'none' : 'auto',
+              }}
+            />
+          )}
         </>
       )}
 
-      {auroraVideoEnded && displayUnit && (
+      {displayUnit && (
         <UnitDetailPanel
           unitId={displayUnit.id}
           onClose={() => selectUnit(null)}

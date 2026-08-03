@@ -123,6 +123,7 @@ Cuando una decisión afecte la arquitectura del proyecto:
 
 Si detectás una mala práctica o una decisión que pueda afectar el crecimiento del proyecto, comunicalo antes de escribir código.
 
+
 # Arquitectura
 
 Desde el inicio queremos una arquitectura limpia, modular y preparada para crecer.
@@ -138,7 +139,25 @@ Priorizar siempre:
 * Clean Code;
 * principios SOLID cuando aporten valor.
 
-No crear estructuras complejas si todavía no son necesarias, pero asegurar que el proyecto pueda crecer sin reescribir su base.
+No crear estructuras complejas si todavía no son necesarias, pero asegurar que el proyecto pueda crecer sin reescribir su base.## Filosofía de implementación
+
+Cada funcionalidad debe resolverse utilizando la tecnología más adecuada para el problema.
+
+No asumir que todo debe implementarse con Three.js o renderizado 3D en tiempo real.
+
+Antes de implementar una solución, evaluar si puede resolverse de manera más simple utilizando:
+
+1. HTML
+2. CSS
+3. SVG
+4. Canvas
+5. Imágenes prerenderizadas
+6. Videos MP4
+7. Renderizado 3D (Three.js / React Three Fiber)
+
+Siempre priorizar la solución más simple, mantenible, performante y escalable que ofrezca la mejor experiencia de usuario.
+
+El renderizado 3D debe reservarse para aquellas funcionalidades donde la interacción del usuario aporte valor real.
 
 # Modelos 3D
 

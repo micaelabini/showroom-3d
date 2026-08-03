@@ -1,40 +1,62 @@
 'use client'
 
-// ─── PROYECTO: FloorRenderer ───
-// Muestra la imagen renderizada del piso actual
-
+import { useState, useEffect, useRef } from 'react'
 import { useShowroomData } from '@/lib/showroom-context'
 
 interface FloorRendererProps {
   floorId: string | null
+  onReady?: () => void
 }
 
-export default function FloorRenderer({ floorId }: FloorRendererProps) {
+export default function FloorRenderer({ floorId, onReady }: FloorRendererProps) {
   const buildingData = useShowroomData()
   const floor = floorId ? buildingData.floors.find((f) => f.id === floorId) : null
 
-  if (!floor) {
+  const [currentImage, setCurrentImage] = useState<{ src: string; alt: string } | null>(null)
+  const prevFloorIdRef = useRef<string | null>(null)
+  const readyCalledRef = useRef(false)
+
+  useEffect(() => {
+    if (!floor?.renderImage) return
+    if (floorId === prevFloorIdRef.current) return
+
+    prevFloorIdRef.current = floorId
+
+    const renderImage = floor.renderImage
+    const img = new Image()
+    img.src = renderImage
+    img.onload = () => {
+      const draw = () => {
+        setCurrentImage({ src: renderImage, alt: floor.name })
+        if (!readyCalledRef.current) {
+          readyCalledRef.current = true
+          onReady?.()
+        }
+      }
+      if (typeof img.decode === 'function') {
+        img.decode().then(draw).catch(draw)
+      } else {
+        draw()
+      }
+    }
+  }, [floorId, floor?.renderImage, floor?.name, onReady])
+
+  if (!currentImage) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-zinc-100">
-        <p className="text-sm text-zinc-400">No floor selected</p>
+      <div className="flex h-full w-full items-center justify-center bg-zinc-900">
+        <p className="text-sm text-zinc-500">Cargando...</p>
       </div>
     )
   }
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-zinc-900">
-      {floor.renderImage ? (
-        <img
-          src={floor.renderImage}
-          alt={floor.name}
-          className="h-full w-full object-cover"
-          draggable={false}
-        />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center bg-zinc-100">
-          <p className="text-sm text-zinc-400">No render image</p>
-        </div>
-      )}
+      <img
+        src={currentImage.src}
+        alt={currentImage.alt}
+        className="absolute inset-0 h-full w-full object-cover"
+        draggable={false}
+      />
     </div>
   )
 }

@@ -1,12 +1,5 @@
 'use client'
 
-// ─── PROYECTO: VideoSpinViewer ───
-// Visor 360° con videos pre-renderizados
-// Flujo: hero video → frame final hero → click flecha → video rotación → frame final destino
-// El video permanece pausado en su último frame (sin imagen estática separada)
-// Sin transiciones, sin indicadores, sin pantallazo
-// Polígono del edificio clickeable en cada vista del spin
-
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useShowroomStore } from '@/stores/showroom'
 import { useShowroomData } from '@/lib/showroom-context'
@@ -19,109 +12,212 @@ export default function VideoSpinViewer() {
   const buildingData = useShowroomData()
   const setViewStage = useShowroomStore((s) => s.setViewStage)
   const setAuroraVideo = useShowroomStore((s) => s.setAuroraVideo)
-  const selectFloor = useShowroomStore((s) => s.selectFloor)
-  const videoRef = useRef<HTMLVideoElement>(null)
+  const heroVideoReady = useShowroomStore((s) => s.heroVideoReady)
+
+  const primaryRef = useRef<HTMLVideoElement>(null)
+  const secondaryRef = useRef<HTMLVideoElement>(null)
+  const activeIsPrimary = useRef(true)
 
   const [heroVideoEnded, setHeroVideoEnded] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
-  const [currentVideoSrc, setCurrentVideoSrc] = useState<string | null>(null)
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [heroStarted, setHeroStarted] = useState(false)
   const targetIndexRef = useRef(0)
+  const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  // Un solo useEffect maneja el cambio de src del video
   useEffect(() => {
-    if (!videoRef.current) return
+    if (!primaryRef.current || heroStarted) return
+    if (heroVideoEnded) return
 
-    let srcToPlay: string | null | undefined = null
+    primaryRef.current.src = buildingData.heroVideo!
+    primaryRef.current.load()
+    primaryRef.current.play().catch(() => {})
+    setHeroStarted(true)
+  }, [heroVideoReady, heroVideoEnded, buildingData.heroVideo, heroStarted])
 
-    if (!heroVideoEnded) {
-      srcToPlay = buildingData.heroVideo
-    } else if (isPlaying && currentVideoSrc) {
-      srcToPlay = currentVideoSrc
-    } else if (heroVideoEnded) {
-      // Estado idle: pausar video y mantener último frame visible
-      videoRef.current.pause()
-      return
+  useEffect(() => {
+    if (!primaryRef.current) return
+    if (heroVideoEnded && !isPlaying) {
+      primaryRef.current.pause()
     }
-
-    if (srcToPlay && videoRef.current.src !== srcToPlay) {
-      videoRef.current.src = srcToPlay
-      videoRef.current.load()
-      videoRef.current.play().catch(() => {})
-    }
-  }, [heroVideoEnded, isPlaying, currentVideoSrc, buildingData.heroVideo])
+  }, [heroVideoEnded, isPlaying])
 
   const handleHeroVideoEnd = useCallback(() => {
     setHeroVideoEnded(true)
   }, [])
 
+  const handleVideoEnd = useCallback(() => {
+    setCurrentIndex(targetIndexRef.current)
+    setIsPlaying(false)
+  }, [])
+
+  const playSpinVideo = useCallback((src: string) => {
+    const primary = primaryRef.current
+    const secondary = secondaryRef.current
+    if (!primary || !secondary) return
+
+    const current = activeIsPrimary.current ? primary : secondary
+    const next = activeIsPrimary.current ? secondary : primary
+
+    let switched = false
+
+    const startCrossfade = () => {
+      if (switched) return
+      switched = true
+      next.removeEventListener('playing', handlePlaying)
+
+      requestAnimationFrame(() => {
+        current.style.transition = 'none'
+        next.style.transition = 'none'
+        current.style.opacity = '0'
+        next.style.opacity = '1'
+
+        setTimeout(() => {
+          current.pause()
+          current.removeAttribute('src')
+          current.load()
+          activeIsPrimary.current = !activeIsPrimary.current
+        }, 50)
+      })
+    }
+
+    const handlePlaying = () => {
+      startCrossfade()
+    }
+
+    next.addEventListener('playing', handlePlaying)
+    next.src = src
+    next.load()
+    next.play().catch(() => {})
+
+    setTimeout(() => {
+      if (!switched) startCrossfade()
+    }, 3000)
+  }, [])
+
   const handleBuildingClick = useCallback(() => {
     if (isPlaying) return
-    // Mapear la vista del spin al piso correspondiente
-    // Vista home (0) → piso 1, Vista spin-a (1) → piso 2, Vista spin-b (2) → piso 3
-    const floorId = `floor-0${currentIndex + 1}`
-    selectFloor(floorId)
-    setAuroraVideo(SPIN_POSITIONS[currentIndex].auroraVideo)
-    setViewStage('building')
-  }, [isPlaying, currentIndex, setAuroraVideo, setViewStage, selectFloor])
+
+    const auroraUrl = SPIN_POSITIONS[currentIndex].auroraVideo
+
+    setAuroraVideo(auroraUrl)
+
+    const preloadVideo = document.createElement('video')
+    preloadVideo.src = auroraUrl
+    preloadVideo.preload = 'auto'
+    preloadVideo.muted = true
+
+    let switched = false
+
+    const handleCanPlay = () => {
+      if (switched) return
+      switched = true
+      setViewStage('building')
+      preloadVideo.removeEventListener('canplay', handleCanPlay)
+      preloadVideo.src = ''
+    }
+
+    preloadVideo.addEventListener('canplay', handleCanPlay)
+    preloadVideo.load()
+
+    setTimeout(() => {
+      if (switched) return
+      switched = true
+      setViewStage('building')
+      preloadVideo.removeEventListener('canplay', handleCanPlay)
+      preloadVideo.src = ''
+    }, 3000)
+  }, [isPlaying, currentIndex, setAuroraVideo, setViewStage])
 
   const handleSpinForward = useCallback(() => {
     if (isPlaying) return
     const target = getNextIndex(currentIndex, 'forward')
     targetIndexRef.current = target
-    setCurrentVideoSrc(getSpinVideo(currentIndex, 'forward'))
     setIsPlaying(true)
-  }, [isPlaying, currentIndex])
+    playSpinVideo(getSpinVideo(currentIndex, 'forward'))
+  }, [isPlaying, currentIndex, playSpinVideo])
 
   const handleSpinBackward = useCallback(() => {
     if (isPlaying) return
     const target = getNextIndex(currentIndex, 'backward')
     targetIndexRef.current = target
-    setCurrentVideoSrc(getSpinVideo(currentIndex, 'backward'))
     setIsPlaying(true)
-  }, [isPlaying, currentIndex])
+    playSpinVideo(getSpinVideo(currentIndex, 'backward'))
+  }, [isPlaying, currentIndex, playSpinVideo])
 
   const handleDotClick = useCallback((idx: number) => {
     if (isPlaying) return
     const direction: 'forward' | 'backward' = idx > currentIndex ? 'forward' : 'backward'
     targetIndexRef.current = idx
-    setCurrentVideoSrc(getSpinVideo(currentIndex, direction))
     setIsPlaying(true)
-  }, [isPlaying, currentIndex])
+    playSpinVideo(getSpinVideo(currentIndex, direction))
+  }, [isPlaying, currentIndex, playSpinVideo])
 
-  const handleVideoEnd = useCallback(() => {
-    setCurrentIndex(targetIndexRef.current)
-    setIsPlaying(false)
-    // No reseteamos currentVideoSrc - el video queda pausado en su último frame
+  const primaryOnEnded = heroVideoEnded ? handleVideoEnd : handleHeroVideoEnd
+  const secondaryOnEnded = handleVideoEnd
+
+  const handlePolygonHover = useCallback((hovered: boolean) => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current)
+      hoverTimeoutRef.current = null
+    }
+    if (hovered) {
+      setIsHovered(true)
+    } else {
+      hoverTimeoutRef.current = setTimeout(() => {
+        setIsHovered(false)
+      }, 200)
+    }
+  }, [])
+
+  const handlePopupEnter = useCallback(() => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current)
+      hoverTimeoutRef.current = null
+    }
+    setIsHovered(true)
+  }, [])
+
+  const handlePopupLeave = useCallback(() => {
+    setIsHovered(false)
   }, [])
 
   return (
     <div className="fixed inset-0 z-30 overflow-hidden bg-black">
-      {/* Un solo elemento <video> que permanece visible y pausado en su último frame */}
       <video
-        ref={videoRef}
+        ref={primaryRef}
         autoPlay
         muted
         playsInline
-        onEnded={heroVideoEnded ? handleVideoEnd : handleHeroVideoEnd}
+        onEnded={primaryOnEnded}
         className="absolute inset-0 h-full w-full object-cover"
+        style={{ opacity: 1, transition: 'opacity 0.3s ease-in-out' }}
+      />
+      <video
+        ref={secondaryRef}
+        muted
+        playsInline
+        onEnded={secondaryOnEnded}
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ opacity: 0, transition: 'opacity 0.3s ease-in-out' }}
       />
 
-      {/* Controles y overlay (solo cuando hero video terminó) */}
       {heroVideoEnded && (
         <>
           <BuildingPolygon
             currentView={currentIndex}
             hovered={isHovered}
-            onHover={setIsHovered}
-            onClick={handleBuildingClick}
+            onHover={handlePolygonHover}
+            disabled={isPlaying}
           />
 
           <BuildingPopup
             visible={isHovered}
             buildingName={buildingData.name}
             onEnter={handleBuildingClick}
+            onMouseEnter={handlePopupEnter}
+            onMouseLeave={handlePopupLeave}
           />
 
           <VideoSpinControls

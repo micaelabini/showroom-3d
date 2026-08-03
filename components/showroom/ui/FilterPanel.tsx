@@ -100,7 +100,7 @@ export default function FilterPanel({ onApply }: FilterPanelProps) {
       <button
         onClick={() => setIsOpen(true)}
         className={cn(
-          'fixed left-6 top-20 z-40 flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-medium transition-all',
+          'fixed left-4 top-20 z-40 flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-medium transition-all sm:left-6',
           hasActiveFilters
             ? 'border-zinc-900 bg-zinc-900 text-white'
             : 'border-zinc-200/60 bg-white/85 text-zinc-700 backdrop-blur-xl hover:bg-white'
@@ -132,7 +132,7 @@ export default function FilterPanel({ onApply }: FilterPanelProps) {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: -320, opacity: 0 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="fixed left-0 top-0 bottom-0 z-50 flex w-80 flex-col overflow-hidden border-r border-zinc-200/60 bg-white/95 shadow-2xl backdrop-blur-xl"
+              className="fixed left-0 top-0 bottom-0 z-50 flex w-full flex-col overflow-hidden border-r border-zinc-200/60 bg-white/95 shadow-2xl backdrop-blur-xl sm:w-80"
             >
               <div className="flex items-center justify-between border-b border-zinc-200/60 p-4">
                 <div className="flex items-center gap-2">

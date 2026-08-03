@@ -18,12 +18,13 @@ interface ResolvedHotspot {
   unit: UnitData
 }
 
-function Hotspot({ hotspot, status, isFiltered, onHoverStart, onHoverEnd }: {
+function Hotspot({ hotspot, status, isFiltered, onHoverStart, onHoverEnd, onClick }: {
   hotspot: HotspotPosition
   status: 'available' | 'reserved' | 'sold'
   isFiltered: boolean
   onHoverStart: () => void
   onHoverEnd: () => void
+  onClick: () => void
 }) {
   const colors = {
     available: isFiltered
@@ -40,6 +41,7 @@ function Hotspot({ hotspot, status, isFiltered, onHoverStart, onHoverEnd }: {
       type="button"
       onMouseEnter={onHoverStart}
       onMouseLeave={onHoverEnd}
+      onClick={onClick}
       className={cn(
         'absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-all duration-200 cursor-pointer',
         isFiltered ? 'h-8 w-8' : 'h-6 w-6 opacity-50',
@@ -123,6 +125,7 @@ export default function FloorPlanSVG({ floorId, onUnitSelect }: FloorPlanSVGProp
             isFiltered={filterScope === 'building' || filteredUnitIds.includes(unit.id)}
             onHoverStart={() => handleHoverStart(hotspot.unitId, { x: hotspot.x, y: hotspot.y })}
             onHoverEnd={handleHoverEnd}
+            onClick={() => onUnitSelect(hotspot.unitId)}
           />
         </div>
       ))}

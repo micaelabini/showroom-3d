@@ -5,6 +5,7 @@ export type ViewMode = 'building' | 'interior'
 export type InteriorView = 'plan' | 'tour360'
 export type ViewStage = 'splash' | 'hero' | 'building'
 export type UnitDetailTab = 'info' | 'tour' | 'plan'
+export type MenuSection = 'building' | 'availability' | null
 
 interface ShowroomStore {
   selectedFloor: string | null
@@ -13,15 +14,21 @@ interface ShowroomStore {
   viewMode: ViewMode
   interiorView: InteriorView
   viewStage: ViewStage
+  menuSection: MenuSection
   auroraVideo: string | null
   isTransitioning: boolean
+  heroVideoReady: boolean
+  auroraReady: boolean
   pendingFilters: UnitFilters
   filters: UnitFilters
   filterScope: FilterScope
   filteredUnitIds: string[]
   filtersApplied: boolean
   setViewStage: (stage: ViewStage) => void
+  setMenuSection: (section: MenuSection) => void
   setAuroraVideo: (video: string | null) => void
+  setHeroVideoReady: (ready: boolean) => void
+  setAuroraReady: (ready: boolean) => void
   goBack: () => void
   selectFloor: (floorId: string | null) => void
   selectUnit: (unitId: string | null) => void
@@ -53,15 +60,21 @@ export const useShowroomStore = create<ShowroomStore>((set, get) => ({
   viewMode: 'building',
   interiorView: 'plan',
   viewStage: 'splash',
+  menuSection: null,
   auroraVideo: null,
   isTransitioning: false,
+  heroVideoReady: false,
+  auroraReady: false,
   pendingFilters: { ...defaultFilters },
   filters: { ...defaultFilters },
   filterScope: 'floor',
   filteredUnitIds: [],
   filtersApplied: false,
   setViewStage: (viewStage) => set({ viewStage }),
-  setAuroraVideo: (auroraVideo) => set({ auroraVideo }),
+  setMenuSection: (menuSection) => set({ menuSection }),
+  setAuroraVideo: (auroraVideo) => set({ auroraVideo, auroraReady: false }),
+  setHeroVideoReady: (heroVideoReady) => set({ heroVideoReady }),
+  setAuroraReady: (auroraReady) => set({ auroraReady }),
   goBack: () => {
     const current = get().viewStage
     if (current === 'building') set({ viewStage: 'hero' })
@@ -97,8 +110,11 @@ export const useShowroomStore = create<ShowroomStore>((set, get) => ({
     viewMode: 'building',
     interiorView: 'plan',
     viewStage: 'splash',
+    menuSection: null,
     auroraVideo: null,
     isTransitioning: false,
+    heroVideoReady: false,
+    auroraReady: false,
     pendingFilters: { ...defaultFilters },
     filters: { ...defaultFilters },
     filterScope: 'floor',
