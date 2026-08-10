@@ -12,7 +12,10 @@ import Deck from './Deck'
 import Garden from './Garden'
 import Entrance from './Entrance'
 
-const amenityComponents: Record<AmenityType, React.ComponentType<{ position?: [number, number, number]; scale?: number }>> = {
+const amenityComponents: Record<
+  AmenityType,
+  React.ComponentType<{ position?: [number, number, number]; scale?: number }>
+> = {
   pool: Pool,
   gym: Gym,
   deck: Deck,
@@ -25,12 +28,7 @@ function AmenityItemRenderer({ item }: { item: AmenityItem }) {
   const Component = amenityComponents[item.type]
   if (!Component) return null
 
-  return (
-    <Component
-      position={item.position}
-      scale={item.scale}
-    />
-  )
+  return <Component position={item.position} scale={item.scale} />
 }
 
 export default function AmenityRenderer() {

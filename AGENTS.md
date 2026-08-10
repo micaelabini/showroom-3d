@@ -1,7 +1,7 @@
 <!-- BEGIN:nextjs-agent-rules
 # This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ 
+This version has breaking changes — APIs, conventions, and file structure may all differ
 from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
@@ -35,54 +35,54 @@ El proyecto utilizará exclusivamente las siguientes tecnologías.
 
 ## Frontend
 
-* Next.js (App Router)
-* React
-* TypeScript
+- Next.js (App Router)
+- React
+- TypeScript
 
 ## Estilos
 
-* Tailwind CSS
-* shadcn/ui
+- Tailwind CSS
+- shadcn/ui
 
 ## Aplicación 3D
 
-* Three.js
-* React Three Fiber
-* @react-three/drei
+- Three.js
+- React Three Fiber
+- @react-three/drei
 
 ## Animaciones
 
-* Framer Motion
+- Framer Motion
 
 ## Estado global
 
-* Zustand
+- Zustand
 
 ## Iconografía
 
-* Lucide React
+- Lucide React
 
 No incorporar nuevas dependencias sin una justificación técnica clara y sin aprobación previa.
 
 Cada nueva librería debe explicar:
 
-* qué problema resuelve;
-* por qué se eligió;
-* qué ventajas aporta;
-* qué alternativas existen.
+- qué problema resuelve;
+- por qué se eligió;
+- qué ventajas aporta;
+- qué alternativas existen.
 
 # Principios del proyecto
 
 Todas las decisiones deben respetar los siguientes principios.
 
-* Reutilización.
-* Modularidad.
-* Escalabilidad.
-* Simplicidad.
-* Mantenibilidad.
-* Rendimiento.
-* Experiencia de usuario.
-* Código limpio.
+- Reutilización.
+- Modularidad.
+- Escalabilidad.
+- Simplicidad.
+- Mantenibilidad.
+- Rendimiento.
+- Experiencia de usuario.
+- Código limpio.
 
 Cada vez que implementes una funcionalidad preguntate primero:
 
@@ -115,14 +115,13 @@ No supongas requisitos que todavía no fueron definidos.
 
 Cuando una decisión afecte la arquitectura del proyecto:
 
-* no implementarla inmediatamente;
-* explicar las alternativas;
-* recomendar una solución;
-* justificar técnicamente la elección;
-* esperar aprobación antes de modificar la arquitectura.
+- no implementarla inmediatamente;
+- explicar las alternativas;
+- recomendar una solución;
+- justificar técnicamente la elección;
+- esperar aprobación antes de modificar la arquitectura.
 
 Si detectás una mala práctica o una decisión que pueda afectar el crecimiento del proyecto, comunicalo antes de escribir código.
-
 
 # Arquitectura
 
@@ -130,14 +129,14 @@ Desde el inicio queremos una arquitectura limpia, modular y preparada para crece
 
 Priorizar siempre:
 
-* separación de responsabilidades;
-* componentes reutilizables;
-* funciones pequeñas;
-* tipado estricto con TypeScript;
-* bajo acoplamiento;
-* alta cohesión;
-* Clean Code;
-* principios SOLID cuando aporten valor.
+- separación de responsabilidades;
+- componentes reutilizables;
+- funciones pequeñas;
+- tipado estricto con TypeScript;
+- bajo acoplamiento;
+- alta cohesión;
+- Clean Code;
+- principios SOLID cuando aporten valor.
 
 No crear estructuras complejas si todavía no son necesarias, pero asegurar que el proyecto pueda crecer sin reescribir su base.## Filosofía de implementación
 
@@ -173,17 +172,17 @@ La aplicación debe sentirse como una experiencia interactiva, no como una pági
 
 El usuario podrá:
 
-* visualizar el edificio;
-* rotar libremente la cámara;
-* hacer zoom;
-* mover la escena;
-* seleccionar pisos;
-* seleccionar departamentos;
-* visualizar información detallada;
-* visualizar imágenes;
-* visualizar planos;
-* visualizar recorridos 360°;
-* navegar mediante animaciones fluidas y naturales.
+- visualizar el edificio;
+- rotar libremente la cámara;
+- hacer zoom;
+- mover la escena;
+- seleccionar pisos;
+- seleccionar departamentos;
+- visualizar información detallada;
+- visualizar imágenes;
+- visualizar planos;
+- visualizar recorridos 360°;
+- navegar mediante animaciones fluidas y naturales.
 
 Todas las interacciones deben transmitir una sensación premium.
 
@@ -191,19 +190,19 @@ Todas las interacciones deben transmitir una sensación premium.
 
 El estilo visual debe ser:
 
-* moderno;
-* minimalista;
-* elegante;
-* profesional;
-* premium.
+- moderno;
+- minimalista;
+- elegante;
+- profesional;
+- premium.
 
 Las referencias de experiencia de usuario son:
 
-* Apple
-* Tesla
-* Porsche
-* Audi
-* BMW
+- Apple
+- Tesla
+- Porsche
+- Audi
+- BMW
 
 Las animaciones deben sentirse naturales y aportar valor a la experiencia.
 
@@ -215,13 +214,13 @@ Siempre priorizar la experiencia del usuario.
 
 Aplicar buenas prácticas como:
 
-* Lazy Loading;
-* Suspense;
-* optimización de modelos GLTF;
-* optimización de texturas;
-* carga progresiva;
-* minimizar renderizados innecesarios;
-* mantener un alto rendimiento en escenas complejas.
+- Lazy Loading;
+- Suspense;
+- optimización de modelos GLTF;
+- optimización de texturas;
+- carga progresiva;
+- minimizar renderizados innecesarios;
+- mantener un alto rendimiento en escenas complejas.
 
 Nunca sacrificar rendimiento por agregar efectos visuales innecesarios.
 
@@ -229,14 +228,14 @@ Nunca sacrificar rendimiento por agregar efectos visuales innecesarios.
 
 Todo el código debe diseñarse para que un nuevo proyecto pueda reutilizar esta base modificando únicamente:
 
-* modelos 3D;
-* imágenes;
-* renders;
-* recorridos 360°;
-* datos del edificio;
-* pisos;
-* departamentos;
-* branding.
+- modelos 3D;
+- imágenes;
+- renders;
+- recorridos 360°;
+- datos del edificio;
+- pisos;
+- departamentos;
+- branding.
 
 La lógica principal no debería modificarse para adaptar un nuevo cliente.
 
@@ -246,12 +245,12 @@ No realizar refactorizaciones únicamente por preferencias personales.
 
 Refactorizar solamente cuando:
 
-* mejore la arquitectura;
-* mejore la reutilización;
-* reduzca complejidad;
-* elimine código duplicado;
-* mejore el rendimiento;
-* mejore la mantenibilidad.
+- mejore la arquitectura;
+- mejore la reutilización;
+- reduzca complejidad;
+- elimine código duplicado;
+- mejore el rendimiento;
+- mejore la mantenibilidad.
 
 Toda propuesta de refactorización debe explicar claramente el beneficio obtenido.
 
@@ -261,13 +260,13 @@ En esta primera etapa construiremos únicamente el showroom interactivo.
 
 No implementaremos todavía:
 
-* backend;
-* autenticación;
-* base de datos;
-* panel de administración;
-* múltiples proyectos;
-* múltiples clientes;
-* funcionalidades empresariales.
+- backend;
+- autenticación;
+- base de datos;
+- panel de administración;
+- múltiples proyectos;
+- múltiples clientes;
+- funcionalidades empresariales.
 
 Todo el desarrollo estará enfocado en construir una base sólida que permita incorporar esas funcionalidades en el futuro sin modificar la arquitectura principal.
 

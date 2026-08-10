@@ -18,19 +18,19 @@ export interface SpinPosition {
 export const SPIN_POSITIONS: SpinPosition[] = [
   {
     id: 'home',
-    forwardVideo: '/media/spin-avance-a.mp4',   // home → spin-a
+    forwardVideo: '/media/spin-avance-a.mp4', // home → spin-a
     backwardVideo: '/media/spin-retroceso-c.mp4', // home ← spin-b (retroceso)
     auroraVideo: '/media/aurora-01-top.mp4',
   },
   {
     id: 'spin-a',
-    forwardVideo: '/media/spin-avance-b.mp4',   // spin-a → spin-b
+    forwardVideo: '/media/spin-avance-b.mp4', // spin-a → spin-b
     backwardVideo: '/media/spin-retroceso-a.mp4', // spin-a ← home (retroceso)
     auroraVideo: '/media/aurora-02-top.mp4',
   },
   {
     id: 'spin-b',
-    forwardVideo: '/media/spin-avance-c.mp4',   // spin-b → home
+    forwardVideo: '/media/spin-avance-c.mp4', // spin-b → home
     backwardVideo: '/media/spin-retroceso-b.mp4', // spin-b ← spin-a (retroceso)
     auroraVideo: '/media/aurora-03-top.mp4',
   },

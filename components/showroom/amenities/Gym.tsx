@@ -1,7 +1,7 @@
 'use client'
 
 // ─── PROYECTO: Gimnasio equipado 3D ───
-// Ajustar geometría según equipamiento del proyecto
+// Ajustar geometría según equipamento del proyecto
 
 import { useShowroomConfig } from '@/lib/showroom-context'
 

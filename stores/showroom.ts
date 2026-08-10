@@ -79,15 +79,17 @@ export const useShowroomStore = create<ShowroomStore>((set, get) => ({
     const current = get().viewStage
     if (current === 'building') set({ viewStage: 'hero' })
   },
-  selectFloor: (floorId) => set({ selectedFloor: floorId, selectedUnit: null, selectedRoom: null, viewMode: 'building' }),
+  selectFloor: (floorId) =>
+    set({ selectedFloor: floorId, selectedUnit: null, selectedRoom: null, viewMode: 'building' }),
   selectUnit: (unitId) => set({ selectedUnit: unitId, selectedRoom: null }),
   setSelectedRoom: (selectedRoom) => set({ selectedRoom }),
   setViewMode: (viewMode) => set({ viewMode, interiorView: 'plan', selectedRoom: null }),
   setInteriorView: (interiorView) => set({ interiorView, selectedRoom: null }),
   setTransitioning: (isTransitioning) => set({ isTransitioning }),
-  setPendingFilters: (newFilters) => set((state) => ({
-    pendingFilters: { ...state.pendingFilters, ...newFilters },
-  })),
+  setPendingFilters: (newFilters) =>
+    set((state) => ({
+      pendingFilters: { ...state.pendingFilters, ...newFilters },
+    })),
   setFilterScope: (filterScope) => set({ filterScope }),
   applyFilters: (unitIds) => {
     const { pendingFilters } = get()
@@ -97,28 +99,30 @@ export const useShowroomStore = create<ShowroomStore>((set, get) => ({
       filtersApplied: true,
     })
   },
-  resetFilters: () => set({
-    pendingFilters: { ...defaultFilters },
-    filters: { ...defaultFilters },
-    filteredUnitIds: [],
-    filtersApplied: false,
-  }),
-  reset: () => set({
-    selectedFloor: null,
-    selectedUnit: null,
-    selectedRoom: null,
-    viewMode: 'building',
-    interiorView: 'plan',
-    viewStage: 'splash',
-    menuSection: null,
-    auroraVideo: null,
-    isTransitioning: false,
-    heroVideoReady: false,
-    auroraReady: false,
-    pendingFilters: { ...defaultFilters },
-    filters: { ...defaultFilters },
-    filterScope: 'floor',
-    filteredUnitIds: [],
-    filtersApplied: false,
-  }),
+  resetFilters: () =>
+    set({
+      pendingFilters: { ...defaultFilters },
+      filters: { ...defaultFilters },
+      filteredUnitIds: [],
+      filtersApplied: false,
+    }),
+  reset: () =>
+    set({
+      selectedFloor: null,
+      selectedUnit: null,
+      selectedRoom: null,
+      viewMode: 'building',
+      interiorView: 'plan',
+      viewStage: 'splash',
+      menuSection: null,
+      auroraVideo: null,
+      isTransitioning: false,
+      heroVideoReady: false,
+      auroraReady: false,
+      pendingFilters: { ...defaultFilters },
+      filters: { ...defaultFilters },
+      filterScope: 'floor',
+      filteredUnitIds: [],
+      filtersApplied: false,
+    }),
 }))

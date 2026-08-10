@@ -39,13 +39,9 @@ export default function Showroom() {
             <SplashScreen key="splash" onEnter={() => setViewStage('hero')} />
           )}
 
-          {viewStage === 'hero' && (
-            <VideoSpinViewer key="hero" />
-          )}
+          {viewStage === 'hero' && <VideoSpinViewer key="hero" />}
 
-          {viewStage === 'building' && (
-            <BuildingView key="building" />
-          )}
+          {viewStage === 'building' && <BuildingView key="building" />}
         </AnimatePresence>
 
         <AnimatePresence>

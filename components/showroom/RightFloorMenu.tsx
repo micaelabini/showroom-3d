@@ -2,6 +2,7 @@
 
 import { useShowroomData } from '@/lib/showroom-context'
 import { useShowroomStore } from '@/stores/showroom'
+import { Plus, Minus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export default function RightFloorMenu() {
@@ -13,23 +14,42 @@ export default function RightFloorMenu() {
   const floors = buildingData.floors.filter((f) => f.level > 0).reverse()
 
   return (
-    <nav className="fixed right-3 top-1/2 z-50 -translate-y-1/2 flex flex-col gap-1.5 sm:right-8 sm:gap-2">
-      {floors.map((floor) => (
+    <>
+      <nav className="fixed right-0 top-0 bottom-0 z-40 flex flex-col items-center justify-center w-12 bg-white/90 border-l border-stone-100">
+        <div className="flex flex-col items-center gap-1">
+          {floors.map((floor) => (
+            <button
+              key={floor.id}
+              onClick={() => selectFloor(floor.id)}
+              disabled={isTransitioning}
+              className={cn(
+                'relative h-9 w-9 rounded-lg text-caption font-semibold transition-all duration-200',
+                selectedFloor === floor.id
+                  ? 'bg-stone-900 text-white shadow-md'
+                  : 'bg-stone-100 text-stone-500 hover:bg-stone-200 hover:text-stone-700',
+                isTransitioning && 'opacity-50 cursor-not-allowed',
+              )}
+            >
+              {floor.level}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <div className="fixed right-14 bottom-6 z-40 flex flex-col gap-1">
         <button
-          key={floor.id}
-          onClick={() => selectFloor(floor.id)}
-          disabled={isTransitioning}
-          className={cn(
-            'relative h-8 w-8 rounded-full border text-[10px] font-medium transition-all duration-300 sm:h-10 sm:w-10 sm:text-xs',
-            selectedFloor === floor.id
-              ? 'border-zinc-900 bg-zinc-900 text-white shadow-sm'
-              : 'border-zinc-200/60 bg-white/70 text-zinc-500 hover:border-zinc-400 hover:text-zinc-800 backdrop-blur-sm',
-            isTransitioning && 'opacity-50 cursor-not-allowed',
-          )}
+          className="flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 shadow-sm transition-colors hover:bg-stone-50"
+          aria-label="Zoom in"
         >
-          {floor.level}
+          <Plus className="h-4 w-4" />
         </button>
-      ))}
-    </nav>
+        <button
+          className="flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 shadow-sm transition-colors hover:bg-stone-50"
+          aria-label="Zoom out"
+        >
+          <Minus className="h-4 w-4" />
+        </button>
+      </div>
+    </>
   )
 }

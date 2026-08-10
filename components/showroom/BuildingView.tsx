@@ -36,27 +36,39 @@ export default function BuildingView() {
     return buildingData.floors.find((f) => f.id === selectedFloor)
   }, [buildingData.floors, selectedFloor])
 
-  const handleFilterApply = useCallback((scope: FilterScope) => {
-    const unitsToFilter = scope === 'building'
-      ? allUnits
-      : currentFloor?.units || []
+  const handleFilterApply = useCallback(
+    (scope: FilterScope) => {
+      const unitsToFilter = scope === 'building' ? allUnits : currentFloor?.units || []
 
-    const filtered = unitsToFilter.filter((unit) => {
-      if (pendingFilters.bedrooms.length > 0 && !pendingFilters.bedrooms.includes(unit.bedrooms)) return false
-      if (unit.area < pendingFilters.minArea || unit.area > pendingFilters.maxArea) return false
-      if (pendingFilters.orientations.length > 0 && !pendingFilters.orientations.includes(unit.orientation)) return false
-      if (unit.price < pendingFilters.priceRange[0] || unit.price > pendingFilters.priceRange[1]) return false
-      if (pendingFilters.types.length > 0 && !pendingFilters.types.includes(unit.type)) return false
-      if (pendingFilters.statuses.length > 0 && !pendingFilters.statuses.includes(unit.status)) return false
-      return true
-    })
+      const filtered = unitsToFilter.filter((unit) => {
+        if (pendingFilters.bedrooms.length > 0 && !pendingFilters.bedrooms.includes(unit.bedrooms))
+          return false
+        if (unit.area < pendingFilters.minArea || unit.area > pendingFilters.maxArea) return false
+        if (
+          pendingFilters.orientations.length > 0 &&
+          !pendingFilters.orientations.includes(unit.orientation)
+        )
+          return false
+        if (unit.price < pendingFilters.priceRange[0] || unit.price > pendingFilters.priceRange[1])
+          return false
+        if (pendingFilters.types.length > 0 && !pendingFilters.types.includes(unit.type))
+          return false
+        if (pendingFilters.statuses.length > 0 && !pendingFilters.statuses.includes(unit.status))
+          return false
+        return true
+      })
 
-    applyFilters(filtered.map((u) => u.id))
-  }, [allUnits, currentFloor, pendingFilters, applyFilters])
+      applyFilters(filtered.map((u) => u.id))
+    },
+    [allUnits, currentFloor, pendingFilters, applyFilters],
+  )
 
-  const handleUnitSelect = useCallback((unitId: string) => {
-    selectUnit(unitId)
-  }, [selectUnit])
+  const handleUnitSelect = useCallback(
+    (unitId: string) => {
+      selectUnit(unitId)
+    },
+    [selectUnit],
+  )
 
   useEffect(() => {
     if (videoRef.current && auroraVideo) {
@@ -124,10 +136,7 @@ export default function BuildingView() {
 
       {!menuSection && (
         <>
-          <div
-            className="absolute inset-0 z-0"
-            style={{ opacity: floorReady ? 1 : 0 }}
-          >
+          <div className="absolute inset-0 z-0" style={{ opacity: floorReady ? 1 : 0 }}>
             <FloorRenderer floorId={selectedFloor} />
             <div className="absolute inset-0 z-10">
               <FloorPlanSVG floorId={selectedFloor} onUnitSelect={handleUnitSelect} />
@@ -155,10 +164,7 @@ export default function BuildingView() {
       )}
 
       {displayUnit && (
-        <UnitDetailPanel
-          unitId={displayUnit.id}
-          onClose={() => selectUnit(null)}
-        />
+        <UnitDetailPanel key={displayUnit.id} unitId={displayUnit.id} onClose={() => selectUnit(null)} />
       )}
     </div>
   )

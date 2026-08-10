@@ -4,6 +4,7 @@
 // Popup con info del edificio al hacer hover sobre el SVG
 // Mismo estilo que UnitPopup - Solo muestra el nombre del edificio + botón Ingresar
 
+import { memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from '@/i18n'
 import { ArrowRight } from 'lucide-react'
@@ -16,7 +17,13 @@ interface BuildingPopupProps {
   onMouseLeave?: () => void
 }
 
-export default function BuildingPopup({ visible, buildingName, onEnter, onMouseEnter, onMouseLeave }: BuildingPopupProps) {
+export default memo(function BuildingPopup({
+  visible,
+  buildingName,
+  onEnter,
+  onMouseEnter,
+  onMouseLeave,
+}: BuildingPopupProps) {
   const { t } = useTranslation()
 
   return (
@@ -45,4 +52,4 @@ export default function BuildingPopup({ visible, buildingName, onEnter, onMouseE
       )}
     </AnimatePresence>
   )
-}
+})

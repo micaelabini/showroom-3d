@@ -1,9 +1,6 @@
 'use client'
 
-// ─── PROYECTO: VideoSpinControls ───
-// Controles de navegación del spin 360°: flechas izq/der + dots indicadores
-// Sin transiciones, sin indicadores de carga
-
+import { memo } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 interface VideoSpinControlsProps {
@@ -15,7 +12,7 @@ interface VideoSpinControlsProps {
   onDotClick: (index: number) => void
 }
 
-export default function VideoSpinControls({
+export default memo(function VideoSpinControls({
   currentIndex,
   totalPositions,
   isPlaying,
@@ -28,7 +25,7 @@ export default function VideoSpinControls({
       <button
         onClick={onSpinBackward}
         disabled={isPlaying}
-        className="absolute left-6 top-1/2 -translate-y-1/2 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white shadow-lg backdrop-blur-md hover:bg-white hover:text-zinc-900 disabled:opacity-50"
+        className="absolute left-6 top-1/2 -translate-y-1/2 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-stone-900 text-white shadow-lg transition-all hover:bg-stone-800 disabled:opacity-50"
         aria-label="Previous view"
       >
         <ChevronLeft className="h-5 w-5" />
@@ -37,7 +34,7 @@ export default function VideoSpinControls({
       <button
         onClick={onSpinForward}
         disabled={isPlaying}
-        className="absolute right-6 top-1/2 -translate-y-1/2 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white shadow-lg backdrop-blur-md hover:bg-white hover:text-zinc-900 disabled:opacity-50"
+        className="absolute right-20 top-1/2 -translate-y-1/2 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-stone-900 text-white shadow-lg transition-all hover:bg-stone-800 disabled:opacity-50"
         aria-label="Next view"
       >
         <ChevronRight className="h-5 w-5" />
@@ -49,11 +46,19 @@ export default function VideoSpinControls({
             key={idx}
             onClick={() => onDotClick(idx)}
             disabled={isPlaying}
-            className={`h-2 rounded-full transition-all ${idx === currentIndex ? 'w-8 bg-white' : 'w-2 bg-white/40'} disabled:opacity-50`}
+            className={cn(
+              'h-2 rounded-full transition-all duration-300',
+              idx === currentIndex ? 'w-8 bg-brand' : 'w-2 bg-white/40 hover:bg-white/60',
+              'disabled:opacity-50',
+            )}
             aria-label={`Go to view ${idx + 1}`}
           />
         ))}
       </div>
     </>
   )
+})
+
+function cn(...classes: (string | boolean | undefined | null)[]) {
+  return classes.filter(Boolean).join(' ')
 }

@@ -18,6 +18,7 @@ interface ShowroomProviderProps {
 function mergeConfig(partial?: Partial<ShowroomConfig>): ShowroomConfig {
   if (!partial) return defaultConfig
   return {
+    contact: { ...defaultConfig.contact, ...partial.contact },
     geometry: { ...defaultConfig.geometry, ...partial.geometry },
     camera: {
       building: { ...defaultConfig.camera.building, ...partial.camera?.building },
@@ -41,9 +42,7 @@ export function ShowroomProvider({ data, config, children }: ShowroomProviderPro
   return (
     <ConfigContext.Provider value={mergedConfig}>
       <BuildingDataContext.Provider value={data}>
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+        <LanguageProvider>{children}</LanguageProvider>
       </BuildingDataContext.Provider>
     </ConfigContext.Provider>
   )

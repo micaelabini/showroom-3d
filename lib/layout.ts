@@ -29,8 +29,21 @@ const roomLabels: Record<Room['type'], string> = {
   hallway: 'Pasillo',
 }
 
-function room(id: string, type: Room['type'], x: number, z: number, w: number, d: number, index?: number): Room {
-  const name = type === 'bedroom' ? `Dormitorio ${index ?? 1}` : type === 'bathroom' && index ? `Baño ${index}` : roomLabels[type]
+function room(
+  id: string,
+  type: Room['type'],
+  x: number,
+  z: number,
+  w: number,
+  d: number,
+  index?: number,
+): Room {
+  const name =
+    type === 'bedroom'
+      ? `Dormitorio ${index ?? 1}`
+      : type === 'bathroom' && index
+        ? `Baño ${index}`
+        : roomLabels[type]
   return { id, name, type, x, z, width: w, depth: d, color: roomColors[type] }
 }
 
@@ -46,7 +59,11 @@ const DEFAULT_LAYOUT: Required<LayoutConfig> = {
   gap: 0.06,
 }
 
-export function generateUnitLayout(bedrooms: number, bathrooms: number, config?: LayoutConfig): Room[] {
+export function generateUnitLayout(
+  bedrooms: number,
+  bathrooms: number,
+  config?: LayoutConfig,
+): Room[] {
   const W = config?.baseWidth ?? DEFAULT_LAYOUT.baseWidth
   const D = config?.baseDepth ?? DEFAULT_LAYOUT.baseDepth
   const G = config?.gap ?? DEFAULT_LAYOUT.gap
@@ -59,7 +76,9 @@ export function generateUnitLayout(bedrooms: number, bathrooms: number, config?:
   const livingH = D * 0.55 - G
   rooms.push(room('living', 'living', -W / 2 + G, D / 2 - G, colW, livingH))
   const kitchenH = D * 0.45 - G
-  rooms.push(room('kitchen', 'kitchen', -W / 2 + G, -D / 2 + G + (livingH + 2 * G) * 0, colW, kitchenH))
+  rooms.push(
+    room('kitchen', 'kitchen', -W / 2 + G, -D / 2 + G + (livingH + 2 * G) * 0, colW, kitchenH),
+  )
 
   // Right column: bedrooms + bathrooms
   const rightX = G
@@ -79,7 +98,17 @@ export function generateUnitLayout(bedrooms: number, bathrooms: number, config?:
     count++
     rooms.push(room('bed-2', 'bedroom', rightX, D / 2 - G - (bedH + G), rightW * 0.55, midH, count))
     const bathH = D * 0.3 - G
-    rooms.push(room('bath-1', 'bathroom', rightX + (rightW * 0.55 + G), D / 2 - G - (bedH + G), rightW * 0.45, bathH, 1))
+    rooms.push(
+      room(
+        'bath-1',
+        'bathroom',
+        rightX + (rightW * 0.55 + G),
+        D / 2 - G - (bedH + G),
+        rightW * 0.45,
+        bathH,
+        1,
+      ),
+    )
     const botH = D * 0.3 - G
     rooms.push(room('hall', 'hallway', rightX, -D / 2 + G, rightW, botH))
   } else if (bedrooms >= 3) {
@@ -89,11 +118,23 @@ export function generateUnitLayout(bedrooms: number, bathrooms: number, config?:
     count++
     rooms.push(room('bed-2', 'bedroom', rightX, D / 2 - G - (bedH + G), rightW * 0.5, bedH, count))
     count++
-    rooms.push(room('bed-3', 'bedroom', rightX + (rightW * 0.5 + G), D / 2 - G - (bedH + G), rightW * 0.5, bedH, count))
+    rooms.push(
+      room(
+        'bed-3',
+        'bedroom',
+        rightX + (rightW * 0.5 + G),
+        D / 2 - G - (bedH + G),
+        rightW * 0.5,
+        bedH,
+        count,
+      ),
+    )
     const bathH = D * 0.2 - G
     rooms.push(room('bath-1', 'bathroom', rightX, -D / 2 + G, rightW * 0.5, bathH, 1))
     if (bathrooms > 1) {
-      rooms.push(room('bath-2', 'bathroom', rightX + (rightW * 0.5 + G), -D / 2 + G, rightW * 0.5, bathH, 2))
+      rooms.push(
+        room('bath-2', 'bathroom', rightX + (rightW * 0.5 + G), -D / 2 + G, rightW * 0.5, bathH, 2),
+      )
     }
   }
 

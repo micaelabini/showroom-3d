@@ -19,12 +19,15 @@ const STATUS_COLORS: Record<string, string> = {
   sold: 'rgba(248, 113, 113, 0.55)',
 }
 
+// PARA NUEVO PROYECTO: Agregar el nivel del piso y su posición Y en la fachada (%)
+// La posición Y depende de dónde aparece el piso en la imagen de la fachada del edificio
 const FLOOR_Y: Record<number, number> = {
   1: 56,
   2: 47,
   3: 38,
   4: 29,
   5: 20,
+  6: 11,
 }
 
 const DEPT_POSITIONS: Record<string, number> = {
@@ -74,15 +77,15 @@ export default function AvailabilityView() {
     })
   }, [])
 
-  const handleUnitClick = useCallback((unitId: string) => {
-    selectUnit(unitId)
-  }, [selectUnit])
+  const handleUnitClick = useCallback(
+    (unitId: string) => {
+      selectUnit(unitId)
+    },
+    [selectUnit],
+  )
 
   return (
-    <div
-      className="fixed inset-0 z-30 overflow-hidden bg-zinc-900"
-      onMouseMove={handleMouseMove}
-    >
+    <div className="fixed inset-0 z-30 overflow-hidden bg-zinc-900" onMouseMove={handleMouseMove}>
       <img
         src="/media/home-img.jpg"
         alt={buildingData.name}

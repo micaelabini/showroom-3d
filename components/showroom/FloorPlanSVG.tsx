@@ -18,7 +18,14 @@ interface ResolvedHotspot {
   unit: UnitData
 }
 
-function Hotspot({ hotspot, status, isFiltered, onHoverStart, onHoverEnd, onClick }: {
+function Hotspot({
+  hotspot,
+  status,
+  isFiltered,
+  onHoverStart,
+  onHoverEnd,
+  onClick,
+}: {
   hotspot: HotspotPosition
   status: 'available' | 'reserved' | 'sold'
   isFiltered: boolean

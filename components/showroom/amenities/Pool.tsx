@@ -26,7 +26,12 @@ export default function Pool({ position = [0, 0, 0], scale = 1 }: PoolProps) {
       </mesh>
       <mesh position={[0, 0.03, 0]}>
         <boxGeometry args={[pw, 0.02, pd]} />
-        <meshPhysicalMaterial color="#38bdf8" roughness={0.05} metalness={0} envMapIntensity={0.6} />
+        <meshPhysicalMaterial
+          color="#38bdf8"
+          roughness={0.05}
+          metalness={0}
+          envMapIntensity={0.6}
+        />
       </mesh>
       <mesh position={[pw * 0.35, 0.04, pd * 0.3]}>
         <boxGeometry args={[0.03, 0.01, 0.03]} />

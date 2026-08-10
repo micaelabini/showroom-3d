@@ -49,9 +49,17 @@ export default function Unit({ unit, floorId, position, size }: UnitProps) {
     <mesh
       ref={meshRef}
       position={position}
-      onClick={(e) => { e.stopPropagation(); handleClick() }}
-      onPointerEnter={(e) => { e.stopPropagation(); document.body.style.cursor = 'pointer' }}
-      onPointerLeave={() => { document.body.style.cursor = 'default' }}
+      onClick={(e) => {
+        e.stopPropagation()
+        handleClick()
+      }}
+      onPointerEnter={(e) => {
+        e.stopPropagation()
+        document.body.style.cursor = 'pointer'
+      }}
+      onPointerLeave={() => {
+        document.body.style.cursor = 'default'
+      }}
     >
       <boxGeometry args={size} />
       <meshPhysicalMaterial

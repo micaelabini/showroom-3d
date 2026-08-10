@@ -24,7 +24,10 @@ export default function ContactModal({ unitId, onClose }: ContactModalProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setSent(true)
-    setTimeout(() => { setSent(false); onClose() }, 2000)
+    setTimeout(() => {
+      setSent(false)
+      onClose()
+    }, 2000)
   }
 
   return (
@@ -47,10 +50,15 @@ export default function ContactModal({ unitId, onClose }: ContactModalProps) {
           >
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-xs font-medium text-zinc-400 uppercase tracking-wide">{t('contact.title')}</p>
+                <p className="text-xs font-medium text-zinc-400 uppercase tracking-wide">
+                  {t('contact.title')}
+                </p>
                 <h3 className="text-lg font-semibold text-zinc-900">{unit?.name}</h3>
               </div>
-              <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-xl text-zinc-400 hover:text-zinc-600 hover:bg-zinc-100 transition-colors">
+              <button
+                onClick={onClose}
+                className="flex h-8 w-8 items-center justify-center rounded-xl text-zinc-400 hover:text-zinc-600 hover:bg-zinc-100 transition-colors"
+              >
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -65,11 +73,40 @@ export default function ContactModal({ unitId, onClose }: ContactModalProps) {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-                <input type="text" placeholder={t('contact.name')} value={name} onChange={(e) => setName(e.target.value)} required className="w-full rounded-xl border border-zinc-200/60 bg-zinc-50/80 px-3.5 py-2.5 text-sm text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none focus:ring-0 transition-colors" />
-                <input type="email" placeholder={t('contact.email')} value={email} onChange={(e) => setEmail(e.target.value)} required className="w-full rounded-xl border border-zinc-200/60 bg-zinc-50/80 px-3.5 py-2.5 text-sm text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none focus:ring-0 transition-colors" />
-                <input type="tel" placeholder={t('contact.phone')} value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full rounded-xl border border-zinc-200/60 bg-zinc-50/80 px-3.5 py-2.5 text-sm text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none focus:ring-0 transition-colors" />
-                <textarea placeholder={t('contact.message')} value={message} onChange={(e) => setMessage(e.target.value)} rows={3} className="w-full resize-none rounded-xl border border-zinc-200/60 bg-zinc-50/80 px-3.5 py-2.5 text-sm text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none focus:ring-0 transition-colors" />
-                <button type="submit" className="flex items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800">
+                <input
+                  type="text"
+                  placeholder={t('contact.name')}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  className="w-full rounded-xl border border-zinc-200/60 bg-zinc-50/80 px-3.5 py-2.5 text-sm text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none focus:ring-0 transition-colors"
+                />
+                <input
+                  type="email"
+                  placeholder={t('contact.email')}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="w-full rounded-xl border border-zinc-200/60 bg-zinc-50/80 px-3.5 py-2.5 text-sm text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none focus:ring-0 transition-colors"
+                />
+                <input
+                  type="tel"
+                  placeholder={t('contact.phone')}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full rounded-xl border border-zinc-200/60 bg-zinc-50/80 px-3.5 py-2.5 text-sm text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none focus:ring-0 transition-colors"
+                />
+                <textarea
+                  placeholder={t('contact.message')}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  rows={3}
+                  className="w-full resize-none rounded-xl border border-zinc-200/60 bg-zinc-50/80 px-3.5 py-2.5 text-sm text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none focus:ring-0 transition-colors"
+                />
+                <button
+                  type="submit"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+                >
                   <Send className="h-3.5 w-3.5" />
                   {t('contact.submit')}
                 </button>

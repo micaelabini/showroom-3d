@@ -14,14 +14,7 @@ export default function Building() {
     <group>
       {floors.map((floor, index) => {
         const y = baseY + index * floorHeight
-        return (
-          <Floor
-            key={floor.id}
-            floor={floor}
-            position={[0, y, 0]}
-            isFirst={index === 0}
-          />
-        )
+        return <Floor key={floor.id} floor={floor} position={[0, y, 0]} isFirst={index === 0} />
       })}
     </group>
   )

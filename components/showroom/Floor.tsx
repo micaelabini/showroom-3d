@@ -46,7 +46,12 @@ export default function Floor({ floor, position, isFirst }: FloorProps) {
     return (
       <mesh ref={slabRef} position={position}>
         <boxGeometry args={[floorWidth + 1, 0.15, floorDepth + 1]} />
-        <meshPhysicalMaterial color="#63635e" roughness={0.85} metalness={0.1} envMapIntensity={0.4} />
+        <meshPhysicalMaterial
+          color="#63635e"
+          roughness={0.85}
+          metalness={0.1}
+          envMapIntensity={0.4}
+        />
       </mesh>
     )
   }
@@ -60,8 +65,13 @@ export default function Floor({ floor, position, isFirst }: FloorProps) {
       <mesh
         ref={slabRef}
         onClick={handleClick}
-        onPointerEnter={(e) => { e.stopPropagation(); document.body.style.cursor = isDimmed ? 'default' : 'pointer' }}
-        onPointerLeave={() => { document.body.style.cursor = 'default' }}
+        onPointerEnter={(e) => {
+          e.stopPropagation()
+          document.body.style.cursor = isDimmed ? 'default' : 'pointer'
+        }}
+        onPointerLeave={() => {
+          document.body.style.cursor = 'default'
+        }}
       >
         <boxGeometry args={[floorWidth, 0.15, floorDepth]} />
         <meshStandardMaterial

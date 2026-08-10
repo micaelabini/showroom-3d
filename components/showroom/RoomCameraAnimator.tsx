@@ -24,6 +24,8 @@ export default function RoomCameraAnimator() {
   const spherical = useRef(new Spherical(0.2, Math.PI / 2, 0))
   const isDragging = useRef(false)
   const prevMouse = useRef({ x: 0, y: 0 })
+  const offsetVec = useRef(new Vector3())
+  const lookAtVec = useRef(new Vector3())
 
   useEffect(() => {
     if (!isTour || !unit) return
@@ -42,21 +44,30 @@ export default function RoomCameraAnimator() {
     }
   }, [selectedRoom, isTour, unit])
 
-  const handlePointerDown = useCallback((e: PointerEvent) => {
-    if (!isTour) return
-    isDragging.current = true
-    prevMouse.current = { x: e.clientX, y: e.clientY }
-  }, [isTour])
+  const handlePointerDown = useCallback(
+    (e: PointerEvent) => {
+      if (!isTour) return
+      isDragging.current = true
+      prevMouse.current = { x: e.clientX, y: e.clientY }
+    },
+    [isTour],
+  )
 
-  const handlePointerMove = useCallback((e: PointerEvent) => {
-    if (!isDragging.current || !isTour) return
-    const dx = e.clientX - prevMouse.current.x
-    const dy = e.clientY - prevMouse.current.y
-    prevMouse.current = { x: e.clientX, y: e.clientY }
+  const handlePointerMove = useCallback(
+    (e: PointerEvent) => {
+      if (!isDragging.current || !isTour) return
+      const dx = e.clientX - prevMouse.current.x
+      const dy = e.clientY - prevMouse.current.y
+      prevMouse.current = { x: e.clientX, y: e.clientY }
 
-    spherical.current.theta -= dx * 0.005
-    spherical.current.phi = Math.max(0.05, Math.min(Math.PI - 0.05, spherical.current.phi - dy * 0.005))
-  }, [isTour])
+      spherical.current.theta -= dx * 0.005
+      spherical.current.phi = Math.max(
+        0.05,
+        Math.min(Math.PI - 0.05, spherical.current.phi - dy * 0.005),
+      )
+    },
+    [isTour],
+  )
 
   const handlePointerUp = useCallback(() => {
     isDragging.current = false
@@ -84,13 +95,17 @@ export default function RoomCameraAnimator() {
 
     camera.position.lerp(targetPos.current, 0.05)
 
-    const offset = new Vector3(
-      spherical.current.radius * Math.sin(spherical.current.phi) * Math.sin(spherical.current.theta),
+    offsetVec.current.set(
+      spherical.current.radius *
+        Math.sin(spherical.current.phi) *
+        Math.sin(spherical.current.theta),
       spherical.current.radius * Math.cos(spherical.current.phi),
-      spherical.current.radius * Math.sin(spherical.current.phi) * Math.cos(spherical.current.theta),
+      spherical.current.radius *
+        Math.sin(spherical.current.phi) *
+        Math.cos(spherical.current.theta),
     )
-    const lookAt = new Vector3().copy(camera.position).add(offset)
-    targetTarget.current.lerp(lookAt, 0.05)
+    lookAtVec.current.copy(camera.position).add(offsetVec.current)
+    targetTarget.current.lerp(lookAtVec.current, 0.05)
     camera.lookAt(targetTarget.current)
   })
 

@@ -27,6 +27,11 @@ export interface AmenityItem {
 }
 
 export interface ShowroomConfig {
+  contact: {
+    whatsapp: string
+    email: string
+    phone: string
+  }
   geometry: {
     floorHeight: number
     baseY: number
@@ -67,6 +72,11 @@ export interface ShowroomConfig {
 }
 
 export const defaultConfig: ShowroomConfig = {
+  contact: {
+    whatsapp: '3512531620',
+    email: 'info@aurora.com',
+    phone: '+54 11 3512-5316',
+  },
   geometry: {
     floorHeight: 0.8,
     baseY: -1.5,

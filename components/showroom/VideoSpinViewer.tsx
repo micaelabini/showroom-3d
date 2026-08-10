@@ -146,13 +146,16 @@ export default function VideoSpinViewer() {
     playSpinVideo(getSpinVideo(currentIndex, 'backward'))
   }, [isPlaying, currentIndex, playSpinVideo])
 
-  const handleDotClick = useCallback((idx: number) => {
-    if (isPlaying) return
-    const direction: 'forward' | 'backward' = idx > currentIndex ? 'forward' : 'backward'
-    targetIndexRef.current = idx
-    setIsPlaying(true)
-    playSpinVideo(getSpinVideo(currentIndex, direction))
-  }, [isPlaying, currentIndex, playSpinVideo])
+  const handleDotClick = useCallback(
+    (idx: number) => {
+      if (isPlaying) return
+      const direction: 'forward' | 'backward' = idx > currentIndex ? 'forward' : 'backward'
+      targetIndexRef.current = idx
+      setIsPlaying(true)
+      playSpinVideo(getSpinVideo(currentIndex, direction))
+    },
+    [isPlaying, currentIndex, playSpinVideo],
+  )
 
   const primaryOnEnded = heroVideoEnded ? handleVideoEnd : handleHeroVideoEnd
   const secondaryOnEnded = handleVideoEnd
